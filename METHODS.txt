@@ -1,0 +1,111 @@
+CRICKETDREAM | IPL TEAM-STRENGTH RESEARCH
+Model p14-1; study updated 26 December 2026
+Canonical: https://www.cricketdream.in/blog/strongest-ipl-teams-ever-14-0
+
+Data attribution
+Contains information from Cricsheet match data, made available under the
+Open Data Commons Attribution License (ODC-BY) v1.0.
+Data location: https://cricsheet.org/downloads/
+Cricsheet licensing: https://cricsheet.org/licensing/
+Licence: https://opendatacommons.org/licenses/by/1-0/
+Source archive: https://cricsheet.org/downloads/ipl_json.zip
+Source archive SHA-256 at analysis:
+841b98290a08bdf2a063a9f4d6342fb2363ff246491ed3db4c571bddb6ea2a79
+Local archive README identified 1,243 Indian Premier League matches, JSON
+format 1.2.0, through 31 May 2026. The source archive can be corrected later;
+results from a different archive may differ even with the same date filter.
+The published aggregate CSV contains derived team-season data and is made
+available under ODC-BY 1.0. Keep source and licence attribution intact.
+No source match files, personal/user records, protected images or logos are
+included. Model and charts are original CricketDream analysis, not official
+IPL ratings or endorsed by the IPL.
+
+Reproduce
+1. Download the IPL JSON archive from Cricsheet; compare archive SHA-256
+   if seeking the exact published snapshot.
+2. Unzip to a local folder (not included in this kit).
+3. With Node.js 18 or later, run:
+   node reproduce.mjs ./ipl_json > teams.csv
+   The script accepts only IPL event records started 2008-01-01 through
+   2026-05-31, scans files in sorted order and needs no network or packages.
+4. Compare the result at teams.csv with the publicly downloadable frozen CSV.
+   We independently checked all 166 ratings and corresponding W/L and title
+   flags against the original Perfect 14 p14-1 game dataset. The study
+   only reports the snapshot, not changing any gameplay rating.
+
+Coverage
+1,243 IPL match files; 19 seasons, 166 team-seasons; 19 champions.
+Resolved league records: 1,160 matches, with nine more no-decision league
+matches. League match means the event metadata contains no stage label.
+A tied match with an eliminator winner is decided; a tie without a winner or
+eliminator is not a decision. League W/L and win percentage exclude no-decision
+matches. Seasons had different league schedules. A team's 11 wins may come
+from more matches than another team's 11 wins. Match coverage depends on
+the source archive; these are records counted from source, not an assertion
+that every historical scheduled match is represented.
+
+Method
+- Exclude Super Over innings. Calculate seasonal scoring baseline L:
+  total innings runs / total legal bowling deliveries. Batter deliveries
+  exclude wides; bowler conceded runs are batter runs + wides + no-balls,
+  excluding byes, leg-byes and other extras. Bowling legal deliveries
+  exclude wides and no-balls. Credited wickets: bowled, caught, caught
+  and bowled, lbw, stumped, hit wicket.
+- Count player appearances from source playing lists; exclude players
+  with <5 appearances for that side and season. This score uses both
+  league and playoff performances. x = (runs - ballsFaced*L*0.8) /
+  (battingInnings+3), or zero for no batting innings. y = (legalBalls*L
+  - runsCharged + 8*wickets) / (appearances+3), or missing if bowling
+  legal deliveries <12. Round x,y to one decimal using JS Math.round.
+- Natural roles inferred from positions and usage: batter if >=3 innings,
+  >=50% at slots 1..7 and >=8 runs/innings. Opener requires >=30% at 1..2;
+  middle-order requires >=30% at 3..5; finisher >=40% at 5..8. Keeper:
+  >=2 credited stumpings across snapshot and >=2 innings in this team-season.
+  Some bowling: >=7 legal deliveries per appearance and >=42 total.
+  Bowler: >=12 legal deliveries per appearance and >=60 total.
+  All-rounder: batter with some bowling and >=60 runs.
+  Fallback: bowler if some bowling or legal deliveries exceed balls faced;
+  else opener if >=40% at 1..2, middle if >=40% at 3..5, otherwise finisher.
+- Sort eligible players descending by appearances, then runs. Greedy
+  assignment to slots O O M M M F K A B B B. For each available player/slot,
+  score slot batting + bowling +4 if natural. Assign best remaining match;
+  stable tie order retains the earlier player/slot. Out-of-role positive
+  values count half; negative values remain. Bowl-only slots ignore batting;
+  bat-only slots ignore bowling; all-rounder slot uses both. Missing
+  bowling in a bowling slot = -5.
+- Add fifth bowling contribution: max(-5, best non-missing y among first
+  seven assigned slots). Team rating = sum assigned values + fifth
+  contribution, rounded to one decimal. The +4 bonus influences assignment,
+  not the resulting total. This is not a solved optimization, actual XI
+  or historical selection requirement.
+
+CSV fields
+rank: descending model score, tie ordered by season then team name.
+season, team: year and historical source team name.
+model_rating: rounded retrospective heuristic value, not a probability.
+league_wins, league_losses, league_no_decision: event records as defined above.
+league_win_pct_decided: W/(W+L)*100, rounded to 2 decimals.
+champion: 1 if recorded final winner, 0 otherwise.
+season_runs_per_over: 6*L, rounded to 4 decimals.
+eligible_players: count of player-team-seasons eligible for the model.
+source, source_license: licence attribution present in every data row.
+
+Descriptive findings from the CSV
+Top rating: Kolkata Knight Riders 2024, 90.9; 6 of top 10 won title.
+Highest model rating in each season: nine also won that year's title.
+Pearson correlation between rating and decided league win percentage:
+approximately 0.6465 (0.65 displayed) across the 166 team-seasons.
+The association is in-sample; the same-season performance data contributes
+to model scores and match results are observed during those seasons.
+Do not treat it as causal, future forecast accuracy or betting advice.
+Neither estimates are adjusted for common opponents, venues, injuries,
+overseas-player constraints, schedule differences or selection uncertainty.
+The model constants (0.8 baseline, wicket weight 8, +3 smoothing) are
+hand-chosen gameplay heuristics; there is no claim of optimal calibration.
+Charts: top-five.svg and strength-vs-wins.svg are downloadable original
+figures drawn from teams.csv, with source and licence visible on both.
+
+Suggested citation
+CricketDream Editorial Team. The Strongest IPL Teams Ever and Why Nobody
+Has Gone 14-0. IPL team-strength research p14-1, updated 26 December 2026.
+https://www.cricketdream.in/blog/strongest-ipl-teams-ever-14-0
