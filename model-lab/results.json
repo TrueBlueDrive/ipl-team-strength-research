@@ -1,0 +1,248 @@
+{
+ "forecast": {
+  "matches": 927,
+  "first": 2012,
+  "models": {
+   "Simple formula (logistic regression)": {
+    "acc": 50.4,
+    "lo": 47.1,
+    "hi": 53.6,
+    "right": 467,
+    "logloss": 0.6947
+   },
+   "Random forest": {
+    "acc": 50.7,
+    "lo": 47.5,
+    "hi": 53.9,
+    "right": 470,
+    "logloss": 0.7084
+   },
+   "Boosted trees": {
+    "acc": 51.0,
+    "lo": 47.8,
+    "hi": 54.4,
+    "right": 473,
+    "logloss": 0.7017
+   },
+   "Small neural network": {
+    "acc": 50.4,
+    "lo": 47.1,
+    "hi": 53.7,
+    "right": 467,
+    "logloss": 0.6941
+   },
+   "Back the toss winner": {
+    "acc": 50.9,
+    "lo": 47.8,
+    "hi": 54.2,
+    "right": 472,
+    "logloss": 0.6931
+   },
+   "Back the team with the better running score": {
+    "acc": 51.8,
+    "lo": 48.5,
+    "hi": 55.0,
+    "right": 480,
+    "logloss": 0.697
+   }
+  },
+  "coin_logloss": 0.6931
+ },
+ "confidence": [
+  {
+   "lo": 0.5,
+   "hi": 0.55,
+   "n": 632,
+   "said": 52.3,
+   "right": 48.3
+  },
+  {
+   "lo": 0.55,
+   "hi": 0.6,
+   "n": 225,
+   "said": 57.0,
+   "right": 54.2
+  },
+  {
+   "lo": 0.6,
+   "hi": 1,
+   "n": 70,
+   "said": 63.1,
+   "right": 57.1
+  }
+ ],
+ "max_conf": 70.4,
+ "explain rating": {
+  "acc": 52.8,
+  "logloss": 0.6922
+ },
+ "explain bat+bowl": {
+  "acc": 52.2,
+  "logloss": 0.6927
+ },
+ "learned": {
+  "bat": 0.092,
+  "bowl": 0.106,
+  "bowl_bigger": 0.559,
+  "diff": [
+   -0.134,
+   0.177
+  ],
+  "per_point": [
+   0.0086,
+   0.009
+  ],
+  "sd": [
+   10.7,
+   11.8
+  ]
+ },
+ "hidden": {
+  "best": 0.02,
+  "weights": {
+   "0.02": 0.272,
+   "0.05": 0.257,
+   "0.1": 0.205,
+   "0.15": 0.138,
+   "0.2": 0.076,
+   "0.25": 0.034,
+   "0.3": 0.013,
+   "0.35": 0.004,
+   "0.4": 0.001,
+   "0.5": 0.0,
+   "0.6": 0.0,
+   "0.7": 0.0,
+   "0.8": 0.0
+  },
+  "slope": 0.088
+ },
+ "perfect": [
+  {
+   "season": "2014",
+   "team": "Kings XI Punjab",
+   "win_pct": 56.1,
+   "pct14": 0.045,
+   "one_in": 2204,
+   "games": 14
+  },
+  {
+   "season": "2024",
+   "team": "Kolkata Knight Riders",
+   "win_pct": 56.1,
+   "pct14": 0.045,
+   "one_in": 2205,
+   "games": 12
+  },
+  {
+   "season": "2008",
+   "team": "Rajasthan Royals",
+   "win_pct": 55.9,
+   "pct14": 0.041,
+   "one_in": 2411,
+   "games": 14
+  },
+  {
+   "season": "2016",
+   "team": "Royal Challengers Bangalore",
+   "win_pct": 55.1,
+   "pct14": 0.034,
+   "one_in": 2921,
+   "games": 14
+  },
+  {
+   "season": "2020",
+   "team": "Mumbai Indians",
+   "win_pct": 54.6,
+   "pct14": 0.029,
+   "one_in": 3418,
+   "games": 14
+  },
+  {
+   "season": "2026",
+   "team": "Royal Challengers Bengaluru",
+   "win_pct": 54.3,
+   "pct14": 0.026,
+   "one_in": 3806,
+   "games": 14
+  },
+  {
+   "season": "2023",
+   "team": "Chennai Super Kings",
+   "win_pct": 54.1,
+   "pct14": 0.025,
+   "one_in": 3942,
+   "games": 13
+  },
+  {
+   "season": "2009",
+   "team": "Deccan Chargers",
+   "win_pct": 53.8,
+   "pct14": 0.024,
+   "one_in": 4231,
+   "games": 14
+  },
+  {
+   "season": "2013",
+   "team": "Chennai Super Kings",
+   "win_pct": 53.8,
+   "pct14": 0.023,
+   "one_in": 4314,
+   "games": 16
+  },
+  {
+   "season": "2010",
+   "team": "Chennai Super Kings",
+   "win_pct": 53.4,
+   "pct14": 0.021,
+   "one_in": 4764,
+   "games": 14
+  }
+ ],
+ "per_season": {
+  "mean_pct": 0.09,
+  "expected19": 0.017,
+  "seasons_per_unbeaten": 1122.7,
+  "avg_team_one_in": 9808
+ },
+ "check": {
+  "real_most": 11,
+  "sim_most": [
+   11.0,
+   12.0,
+   14.0
+  ],
+  "real_sd": 0.14,
+  "sim_sd": [
+   0.12,
+   0.14,
+   0.16
+  ],
+  "real_11plus": 5,
+  "sim_11plus": [
+   2.0,
+   6.0,
+   11.0
+  ]
+ },
+ "explain rating that saw the match": {
+  "acc": 60.6
+ },
+ "planted edge": {
+  "best_possible": 61.1,
+  "model": 61.1
+ },
+ "coin league": {
+  "teams_11plus": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "sd": [
+   0.12,
+   0.13,
+   0.15
+  ],
+  "real_11plus": 5,
+  "real_sd": 0.14
+ }
+}

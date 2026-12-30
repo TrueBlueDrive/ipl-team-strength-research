@@ -1,5 +1,5 @@
 CRICKETDREAM | IPL TEAM-STRENGTH RESEARCH
-Model p14-1; study updated 26 December 2026
+Model p14-1; study updated 30 December 2026
 Canonical: https://www.cricketdream.in/blog/strongest-ipl-teams-ever-14-0
 
 Data attribution
@@ -105,7 +105,10 @@ hand-chosen gameplay heuristics; there is no claim of optimal calibration.
 Charts: top-five.svg and strength-vs-wins.svg are downloadable original
 figures drawn from teams.csv, with source and licence visible on both.
 
+AI model test, added 30 December 2026
+See model-lab/README.txt. The rating, CSV and script described above are unchanged.
+
 Suggested citation
 CricketDream Editorial Team. The Strongest IPL Teams Ever and Why Nobody
-Has Gone 14-0. IPL team-strength research p14-1, updated 26 December 2026.
+Has Gone 14-0. IPL team-strength research p14-1, updated 30 December 2026.
 https://www.cricketdream.in/blog/strongest-ipl-teams-ever-14-0

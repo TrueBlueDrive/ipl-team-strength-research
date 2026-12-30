@@ -9,4 +9,11 @@ Verification date: 28 December 2026 (IST).
 - Independent CSV audit: 166 unique (team, season) pairs, 19 seasons, 19 champion flags, six champions among top ten, Pearson r = 0.646546613893944. Source and ODC-BY attribution present in all rows. Highest-ranked KKR 2024 (90.9).
 - Provider archive downloaded on verification date has a different hash; the source can be updated by Cricsheet. Reproduction was therefore based on the exact archived snapshot specified in the published methodology, not the newly downloaded archive.
 
+## AI model test, 30 December 2026
+
+- `features.mjs` recalculated all 166 published ratings from the same source files with no differences.
+- Match results in `model-lab/matches.csv` agree with every league win count in `data/teams.csv` (1,160 decided matches).
+- Planted-advantage control recovered; random splits, later-season matches only, and a coin-toss league on the real fixture list gave the same conclusion.
+- Club renames (Delhi, Punjab, Bengaluru, Pune) carry their history over.
+
 This verifies the implementation and published results against the frozen source. It does not turn a retrospective model into an out-of-sample predictive model or establish causation.
