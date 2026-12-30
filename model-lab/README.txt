@@ -17,25 +17,33 @@ matches.csv    1,160 decided league matches, 2008 to 31 May 2026
 model-lab.py   trains and tests the models (Python; run with numpy 1.26 and scikit-learn 1.9)
 results.json   every number quoted in the article
 
-Forecast test
-Inputs, all known before the match: earlier IPL batting and bowling of each listed player (older matches count a
-little less), a running team score that carries over between seasons and club renames, and the toss. Models:
+Retrospective held-out season test
+Inputs: earlier IPL batting and bowling of each actual scorecard-listed participant (older matches count a
+little less), a running team score that carries over between seasons and club renames, and the toss. Actual lists
+may include Impact substitutes selected during play from 2023; no pre-announced lineup timestamp is used.
+Earlier matches are ordered by date and match number, not verified result-completion timestamps. Models:
 logistic regression, random forest, boosted trees and a small neural network, with settings fixed in the script and
 not tuned to the results. For each season from 2012 to 2026 the models train on earlier seasons only. 927 matches.
-Ranges are 95% bootstrap intervals over matches.
+Ranges are 95% bootstrap intervals over matches. Held-out outcomes were not used to fit these four models,
+but the participant-list limitation prevents a genuine pre-match forecasting claim.
 
 14-0 estimate
-Each side's p14-1 rating is recalculated without the match in question, so a result never helps to explain itself.
+Each side's p14-1 rating is recalculated without the match in question in its season performance totals.
+Other same-season matches, including later fixtures, remain. The keeper-role eligibility signal (global stumping
+counts in features.mjs) is calculated from the full archive, including the target match; it is not fully isolated.
 A logistic model turns the rating gap into a win chance, with a hidden quality for each team-season in case the
 rating misses something; its size is learned from the results and comes out close to zero. The chance of 14-0 is the
-average over 40,000 draws, scaled to 14 matches for seasons of another length. Treat it as a rough size, not an exact
-figure: a small change in a win chance is multiplied 14 times.
+average over 40,000 parameter draws: match probabilities are combined as a geometric mean and raised to 14,
+standardising seasons of another length to 14 decided matches. These are rough retrospective scenario estimates,
+not betting odds or validated future probabilities. The sum across teams yields an expected count, not an exact
+probability of at least one perfect season. Small probability changes compound over 14 matches.
 
 Checks
 A planted advantage in the same data is recovered by the model, so the set-up can learn. The rating picks more
-winners when it has already seen the match, which is why the match is left out. A league decided by coin tosses on
+winners when its match-performance totals already include the match, which is why those totals are omitted. A league decided by coin tosses on
 the real fixture list produces a similar spread of win records.
 
 Limits
 Scorecards only: no pitch, weather, injury, team news or tactics. Finding no edge here does not prove that none
-exists. Impact substitutes are included in the listed players from 2023. Not match predictions or advice.
+exists. Strict future validation requires time-stamped starting XIs, historical-only role eligibility, and frozen
+features and models before the target match. This clarification changes no results, code or data.

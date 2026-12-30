@@ -13,8 +13,8 @@ Which was the strongest Indian Premier League team in history, and why has nobod
 - **KKR 2024** is the highest-rated team-season in this model (90.9); KXIP 2014 is second (87.3), despite not winning the title.
 - **Six of the overall ten strongest team-seasons** won their season's title. The highest-rated team of an individual season won in nine of 19 seasons.
 - The descriptive Pearson correlation between model rating and decided league win percentage is **0.65** across 166 team-seasons. Because the model incorporates same-season performances, this is an in-sample association, not predictive validation or causation.
-- **Four AI models** trained on earlier seasons picked 50 to 51 of every 100 winners in 927 unseen matches: no better than a coin toss.
-- Even the strongest sides had only about a **1 in 2,200** chance of going 14-0.
+- **Four AI models** trained on earlier seasons picked 50 to 51 of every 100 winners in 927 held-out matches: no convincing edge in this retrospective scorecard experiment.
+- A fitted scenario estimates roughly **1 in 2,200** for a leading team-season over a standardised 14 decided-match schedule, not future odds.
 - Bowling and batting comparisons use the scoring environment of their season; the published article explores how this changes the rankings of famous players.
 
 ![Top five IPL team-seasons ranked by the retrospective model](charts/top-five.svg)
@@ -23,7 +23,7 @@ Which was the strongest Indian Premier League team in history, and why has nobod
 
 ## Can AI models call IPL matches?
 
-Added 30 December 2026. Four small machine-learning models learned from earlier IPL seasons, then called every decided league match of the next one, from 2012 to 2026. They saw only what was known before each match: listed players' earlier IPL records, how each club had been doing, and the toss.
+Added 30 December 2026. Four models trained on earlier seasons and tested outcomes in the next season, 2012–2026. Features use the actual scorecard participant lists, players' earlier recorded IPL figures, a running club score and the toss. Actual lists can include Impact substitutes selected during play from 2023; earlier matches are ordered by date and match number rather than verified completion timestamps. This is a retrospective held-out season experiment, not strictly pre-match forecasting.
 
 | Model | Correct | Share | 95% range |
 |---|---:|---:|---:|
@@ -33,15 +33,15 @@ Added 30 December 2026. Four small machine-learning models learned from earlier 
 | Small neural network | 467 of 927 | 50.4% | 47.1% to 53.7% |
 | Coin toss | | 50% | |
 
-**None clearly beat a coin toss.** A planted advantage in a copy of the same data was recovered (61.1% picked, 61.1% possible), so the set-up can learn when there is something to learn.
+**None clearly beat chance.** The running club score got 480 of 927 (51.8%) and the toss-winner rule 472 (50.9%); all match-bootstrap 95% intervals include 50%. A planted advantage in a copy of the same data was recovered (61.1% picked, 61.1% possible). The positive control and this negative result do not rule out useful unseen signals.
 
 ## How likely is a 14-0 season?
 
-With each match left out of its own rating, even the strongest sides, such as Kings XI Punjab 2014, come out at about 56 wins in every 100 league matches. That puts 14-0 at roughly **1 in 2,200** for them, about 1 in 10,000 for an average team, and about one unbeaten team in 1,000.0 seasons. A team would need to win 95 of every 100 matches for roughly an even chance. These are estimates, not exact figures.
+The retrospective fitted replay omits each target match from season performance totals, but retains other fixtures that season and full-archive keeper eligibility. In the fitted scenario Kings XI Punjab 2014 averages about 56 wins per 100. After standardising to 14 decided matches, the 40,000-parameter-draw estimate is about **1 in 2,200** for that leading team-season, about 1 in 10,000 for an average team-season, with one expected perfect team-season per roughly 1,100 leagues (not a precise probability of at least one). For 14 independent matches with a fixed 95% per-match chance the probability is roughly half. These are rough model estimates, not betting odds or validated future probabilities.
 
 ## What this says about the rating
 
-When the p14-1 rating has already seen a match, the stronger side wins 60.6% of the time. With that match hidden it falls to 52.8%. The rating describes how well a team played; it does not forecast.
+Retrospective classification accuracy is 60.6% when that match is included in the rating totals and 52.8% when its performance totals are omitted. Other same-season matches, including later fixtures, and the global keeper eligibility signal remain. Neither is a genuine live forecast. A strict announced-XI and historical-only role validation is future work.
 
 Scorecards only: no pitch, weather, injury or team news. Finding no edge here does not prove that none exists. Code, match features and every result are in [`model-lab/`](model-lab/).
 
